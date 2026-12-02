@@ -1,31 +1,33 @@
 # Design and Analysis of Algorithms (DAA) Lab
 
-Practical implementations of core algorithms covered in the Design and Analysis of Algorithms (DAA) course, written in C++.
+Practical implementations of core algorithms covered in the Design and Analysis of Algorithms (DAA) course, written in C++. Each program is organized in its own folder alongside a dedicated README.
 
 ## List of Programs
 
-| S.No. | File | Algorithm / Topic | Method / Technique | Time Complexity | Auxiliary Space |
-|-------|------|-------------------|-------------------|-----------------|-----------------|
-| 1 | `facr_recurrse.cpp` | Factorial of a Number | Recursion | O(n) | O(n) |
-| 2 | `searching.cpp` | Linear Search & Binary Search | Iterative / Divide & Conquer | Linear: O(n)<br>Binary: O(log n) | O(1) |
-| 3 | `sortings.cpp` | Bubble, Selection & Insertion Sort | Comparison Sorts | O(n^2) | O(1) |
-| 4 | `heapsort.cpp` | Heap Sort | Max-Heap | O(n log n) | O(1) |
-| 5 | `bfs_dfs.cpp` | Breadth First Search & Depth First Search | Queue (BFS) / Recursion (DFS) | O(V^2) | O(V) |
-| 6 | `coinchange.cpp` | Coin Change Problem | Dynamic Programming (Tabulation) | O(n * total_price) | O(n * total_price) |
-| 7 | `knapsack.cpp` | 0/1 Knapsack Problem | Dynamic Programming (Tabulation) | O(n * W) | O(n * W) |
-| 8 | `matrix_multiplication.cpp` | Matrix Chain Multiplication | Dynamic Programming (Tabulation) | O(n^3) | O(n^2) |
-| 9 | `kruskals.cpp` | Minimum Spanning Tree (Kruskal's) | Greedy / Disjoint Set Union | O(V^3) | O(V^2) |
-| 10 | `prims.cpp` | Minimum Spanning Tree (Prim's) | Greedy Algorithm | O(V^3) | O(V^2) |
-| 11 | `floyed.cpp` | All-Pairs Shortest Path (Floyd-Warshall) | Dynamic Programming | O(V^3) | O(V^2) |
-| 12 | `travelling.cpp` | Travelling Salesman Problem (TSP) | Backtracking | O(V!) | O(V^2) |
+| S.No. | Folder / Code | Documentation | Algorithm / Topic | Method / Technique | Time Complexity | Auxiliary Space |
+|-------|---------------|---------------|-------------------|-------------------|-----------------|-----------------|
+| 1 | [`facr_recurrse.cpp`](facr_recurrse/facr_recurrse.cpp) | [README](facr_recurrse/README.md) | Factorial of a Number | Recursion | O(n) | O(n) |
+| 2 | [`searching.cpp`](searching/searching.cpp) | [README](searching/README.md) | Linear Search & Binary Search | Iterative / Divide & Conquer | Linear: O(n)<br>Binary: O(log n) | O(1) |
+| 3 | [`sortings.cpp`](sortings/sortings.cpp) | [README](sortings/README.md) | Bubble, Selection & Insertion Sort | Comparison Sorts | O(n^2) | O(1) |
+| 4 | [`heapsort.cpp`](heapsort/heapsort.cpp) | [README](heapsort/README.md) | Heap Sort | Max-Heap | O(n log n) | O(1) |
+| 5 | [`bfs_dfs.cpp`](bfs_dfs/bfs_dfs.cpp) | [README](bfs_dfs/README.md) | Breadth First Search & Depth First Search | Queue (BFS) / Recursion (DFS) | O(V^2) | O(V) |
+| 6 | [`coinchange.cpp`](coinchange/coinchange.cpp) | [README](coinchange/README.md) | Coin Change Problem | Dynamic Programming (Tabulation) | O(n * total_price) | O(n * total_price) |
+| 7 | [`knapsack.cpp`](knapsack/knapsack.cpp) | [README](knapsack/README.md) | 0/1 Knapsack Problem | Dynamic Programming (Tabulation) | O(n * W) | O(n * W) |
+| 8 | [`matrix_multiplication.cpp`](matrix_multiplication/matrix_multiplication.cpp) | [README](matrix_multiplication/README.md) | Matrix Chain Multiplication | Dynamic Programming (Tabulation) | O(n^3) | O(n^2) |
+| 9 | [`kruskals.cpp`](kruskals/kruskals.cpp) | [README](kruskals/README.md) | Minimum Spanning Tree (Kruskal's) | Greedy / Disjoint Set Union | O(V^3) | O(V^2) |
+| 10 | [`prims.cpp`](prims/prims.cpp) | [README](prims/README.md) | Minimum Spanning Tree (Prim's) | Greedy Algorithm | O(V^3) | O(V^2) |
+| 11 | [`floyed.cpp`](floyed/floyed.cpp) | [README](floyed/README.md) | All-Pairs Shortest Path (Floyd-Warshall) | Dynamic Programming | O(V^3) | O(V^2) |
+| 12 | [`travelling.cpp`](travelling/travelling.cpp) | [README](travelling/README.md) | Travelling Salesman Problem (TSP) | Backtracking | O(V!) | O(V^2) |
 
 ---
 
 ## Compilation and Execution
 
-All programs are written in standard C++ and can be compiled using `g++`:
+All programs are written in standard C++ and can be compiled using `g++` from inside each program's folder:
 
 ```bash
+cd folder_name
+
 # Compilation
 g++ filename.cpp -o filename
 
@@ -40,9 +42,9 @@ g++ filename.cpp -o filename
 
 ## Detailed Program Descriptions
 
-### 1. Factorial using Recursion (`facr_recurrse.cpp`)
+### 1. Factorial using Recursion ([`facr_recurrse/facr_recurrse.cpp`](facr_recurrse/facr_recurrse.cpp))
 
-Calculates the factorial of an integer `n` using recursive descent.
+Calculates the factorial of an integer `n` using recursive descent. See [`facr_recurrse/README.md`](facr_recurrse/README.md) for standalone notes.
 
 - **Base Case:** If `n == 0` or `n == 1`, return 1.
 - **Recursive Step:** Return `n * factorial(n - 1)`.
@@ -59,9 +61,9 @@ Factorial of 5 is 120
 
 ---
 
-### 2. Linear Search and Binary Search (`searching.cpp`)
+### 2. Linear Search and Binary Search ([`searching/searching.cpp`](searching/searching.cpp))
 
-Implements both linear search and binary search on an integer array.
+Implements both linear search and binary search on an integer array. See [`searching/README.md`](searching/README.md) for standalone notes.
 
 - **Binary Search:** Uses `low` and `high` pointers, calculates `mid = (low + high) / 2`, and halves the search space at each comparison. *Note: Input elements must be entered in sorted order for binary search.*
 - **Linear Search:** Iterates through the array sequentially from index `0` to `n - 1` until the target is found.
@@ -87,9 +89,9 @@ num found
 
 ---
 
-### 3. Sorting Algorithms (`sortings.cpp`)
+### 3. Sorting Algorithms ([`sortings/sortings.cpp`](sortings/sortings.cpp))
 
-Demonstrates three fundamental O(n^2) comparison-based sorting algorithms on the same input array:
+Demonstrates three fundamental O(n^2) comparison-based sorting algorithms on the same input array. See [`sortings/README.md`](sortings/README.md) for standalone notes.
 
 1. **Bubble Sort:** Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.
 2. **Selection Sort:** Divides the array into sorted and unsorted subarrays; repeatedly finds the minimum element in the unsorted subarray and swaps it into place.
@@ -111,9 +113,9 @@ insertion Sorted array: 12 22 25 34 64
 
 ---
 
-### 4. Heap Sort (`heapsort.cpp`)
+### 4. Heap Sort ([`heapsort/heapsort.cpp`](heapsort/heapsort.cpp))
 
-Sorts an array in ascending order using a binary Max-Heap.
+Sorts an array in ascending order using a binary Max-Heap. See [`heapsort/README.md`](heapsort/README.md) for standalone notes.
 
 - **`heapify` Function:** Iterative procedure that enforces the max-heap property for a subtree rooted at index `i`.
 - **Phase 1 (Heap Construction):** Converts the input array into a max-heap in bottom-up manner starting from index `(n / 2) - 1` down to `0`.
@@ -132,9 +134,9 @@ Sorted array: 5 6 7 11 12 13
 
 ---
 
-### 5. Breadth First Search and Depth First Search (`bfs_dfs.cpp`)
+### 5. Breadth First Search and Depth First Search ([`bfs_dfs/bfs_dfs.cpp`](bfs_dfs/bfs_dfs.cpp))
 
-Performs BFS and DFS traversals on a graph with 6 vertices (`V = 6`) represented using an adjacency matrix.
+Performs BFS and DFS traversals on a graph with 6 vertices (`V = 6`) represented using an adjacency matrix. See [`bfs_dfs/README.md`](bfs_dfs/README.md) for standalone notes.
 
 - **BFS:** Uses a manual array-based queue (`q[V]` with `front` and `rear` pointers). Explores vertices level-by-level starting from vertex `0`.
 - **DFS:** Uses a recursive helper function (`dfsHelper`) with a `visited` boolean array to traverse depth-first starting from vertex `0`.
@@ -156,9 +158,9 @@ DFS: 0 1 3 4 2 5
 
 ---
 
-### 6. Coin Change Problem (`coinchange.cpp`)
+### 6. Coin Change Problem ([`coinchange/coinchange.cpp`](coinchange/coinchange.cpp))
 
-Finds the minimum number of coins required to make a given total amount using Dynamic Programming (Bottom-Up Tabulation).
+Finds the minimum number of coins required to make a given total amount using Dynamic Programming (Bottom-Up Tabulation). See [`coinchange/README.md`](coinchange/README.md) for standalone notes.
 
 - **DP Table:** `c[i][j]` represents the minimum number of coins needed to make amount `j` using the first `i` coin denominations.
 - **Recurrence:**
@@ -181,9 +183,9 @@ Enter the total price: 11
 
 ---
 
-### 7. 0/1 Knapsack Problem (`knapsack.cpp`)
+### 7. 0/1 Knapsack Problem ([`knapsack/knapsack.cpp`](knapsack/knapsack.cpp))
 
-Solves the classic 0/1 Knapsack problem where items cannot be divided.
+Solves the classic 0/1 Knapsack problem where items cannot be divided. See [`knapsack/README.md`](knapsack/README.md) for standalone notes.
 
 - **Inputs:** Number of items, arrays for item weights and item values, and maximum knapsack capacity.
 - **DP Table:** `c[i][j]` represents the maximum profit obtainable using a subset of the first `i` items with total weight at most `j`.
@@ -206,9 +208,9 @@ Maximum value: 220
 
 ---
 
-### 8. Matrix Chain Multiplication (`matrix_multiplication.cpp`)
+### 8. Matrix Chain Multiplication ([`matrix_multiplication/matrix_multiplication.cpp`](matrix_multiplication/matrix_multiplication.cpp))
 
-Determines the optimal parenthesization of a chain of matrix multiplications to minimize scalar multiplications.
+Determines the optimal parenthesization of a chain of matrix multiplications to minimize scalar multiplications. See [`matrix_multiplication/README.md`](matrix_multiplication/README.md) for standalone notes.
 
 - Computes three DP tables:
   1. `minimumCost[i][j]`: Minimum scalar multiplications needed to compute matrix product `A_i ... A_j`.
@@ -246,9 +248,9 @@ Total number of optimal solutions: 1
 
 ---
 
-### 9. Kruskal's Algorithm for Minimum Spanning Tree (`kruskals.cpp`)
+### 9. Kruskal's Algorithm for Minimum Spanning Tree ([`kruskals/kruskals.cpp`](kruskals/kruskals.cpp))
 
-Finds the Minimum Spanning Tree (MST) of a weighted undirected graph using Kruskal's greedy approach.
+Finds the Minimum Spanning Tree (MST) of a weighted undirected graph using Kruskal's greedy approach. See [`kruskals/README.md`](kruskals/README.md) for standalone notes.
 
 - Uses Disjoint Set Union (DSU) with `parent_node[100]`, `findParent`, and `unionNodes`.
 - The graph is provided as an adjacency matrix with `999999` representing infinity / no edge.
@@ -275,9 +277,9 @@ Edges in Minimum Spanning Tree:
 
 ---
 
-### 10. Prim's Algorithm for Minimum Spanning Tree (`prims.cpp`)
+### 10. Prim's Algorithm for Minimum Spanning Tree ([`prims/prims.cpp`](prims/prims.cpp))
 
-Finds the Minimum Spanning Tree representing a network connecting stations with minimum total distance using Prim's greedy algorithm.
+Finds the Minimum Spanning Tree representing a network connecting stations with minimum total distance using Prim's greedy algorithm. See [`prims/README.md`](prims/README.md) for standalone notes.
 
 - Starts with station `0` in the MST (`selected[0] = 1`).
 - Repeatedly searches for the minimum-weight edge connecting any already selected station to an unselected station.
@@ -306,9 +308,9 @@ Total Minimum Distance: 60
 
 ---
 
-### 11. Floyd-Warshall Algorithm (`floyed.cpp`)
+### 11. Floyd-Warshall Algorithm ([`floyed/floyed.cpp`](floyed/floyed.cpp))
 
-Finds the shortest path distances between every pair of vertices in a weighted directed or undirected graph using Dynamic Programming.
+Finds the shortest path distances between every pair of vertices in a weighted directed or undirected graph using Dynamic Programming. See [`floyed/README.md`](floyed/README.md) for standalone notes.
 
 - Uses `INF = 99` to represent the absence of a direct edge between vertices.
 - Iteratively considers each vertex `k` (`0` to `V - 1`) as an intermediate vertex and updates `dist[i][j]` whenever `dist[i][k] + dist[k][j] < dist[i][j]`.
@@ -336,9 +338,9 @@ INF	INF	INF	0
 
 ---
 
-### 12. Travelling Salesman Problem (`travelling.cpp`)
+### 12. Travelling Salesman Problem ([`travelling/travelling.cpp`](travelling/travelling.cpp))
 
-Finds the minimum-cost Hamiltonian cycle visiting every city exactly once and returning to the starting city using Backtracking.
+Finds the minimum-cost Hamiltonian cycle visiting every city exactly once and returning to the starting city using Backtracking. See [`travelling/README.md`](travelling/README.md) for standalone notes.
 
 - Starts the tour at city `0` (`visited[0] = true`) and tracks the running path length with `count` and `curr_cost`.
 - Explores all unvisited cities with a valid edge (`cost[curr_city][next_city] > 0`) and backtracks by unmarking `visited[next_city]`.
@@ -359,4 +361,3 @@ Enter the cost matrix (0 if no direct path or same city):
 
 Minimum Travelling Salesman Tour Cost: 80
 ```
-
