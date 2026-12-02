@@ -16,6 +16,8 @@ Practical implementations of core algorithms covered in the Design and Analysis 
 | 8 | `matrix_multiplication.cpp` | Matrix Chain Multiplication | Dynamic Programming (Tabulation) | O(n^3) | O(n^2) |
 | 9 | `kruskals.cpp` | Minimum Spanning Tree (Kruskal's) | Greedy / Disjoint Set Union | O(V^3) | O(V^2) |
 | 10 | `prims.cpp` | Minimum Spanning Tree (Prim's) | Greedy Algorithm | O(V^3) | O(V^2) |
+| 11 | `floyed.cpp` | All-Pairs Shortest Path (Floyd-Warshall) | Dynamic Programming | O(V^3) | O(V^2) |
+| 12 | `travelling.cpp` | Travelling Salesman Problem (TSP) | Backtracking | O(V!) | O(V^2) |
 
 ---
 
@@ -301,3 +303,60 @@ Station - Station : Distance
 3 - 2 : 20
 Total Minimum Distance: 60
 ```
+
+---
+
+### 11. Floyd-Warshall Algorithm (`floyed.cpp`)
+
+Finds the shortest path distances between every pair of vertices in a weighted directed or undirected graph using Dynamic Programming.
+
+- Uses `INF = 99` to represent the absence of a direct edge between vertices.
+- Iteratively considers each vertex `k` (`0` to `V - 1`) as an intermediate vertex and updates `dist[i][j]` whenever `dist[i][k] + dist[k][j] < dist[i][j]`.
+- Prints the final shortest-distance matrix, displaying `INF` for unreachable pairs.
+
+#### Complexity
+- **Time Complexity:** O(V^3)
+- **Space Complexity:** O(V^2) for the distance matrix
+
+#### Sample Run
+```text
+Enter number of vertices: 4
+Enter the adjacency matrix (use 99 for no edge, 0 for self):
+0 5 99 10
+99 0 3 99
+99 99 0 1
+99 99 99 0
+
+Shortest distance matrix:
+0	5	8	9	
+INF	0	3	4	
+INF	INF	0	1	
+INF	INF	INF	0	
+```
+
+---
+
+### 12. Travelling Salesman Problem (`travelling.cpp`)
+
+Finds the minimum-cost Hamiltonian cycle visiting every city exactly once and returning to the starting city using Backtracking.
+
+- Starts the tour at city `0` (`visited[0] = true`) and tracks the running path length with `count` and `curr_cost`.
+- Explores all unvisited cities with a valid edge (`cost[curr_city][next_city] > 0`) and backtracks by unmarking `visited[next_city]`.
+- When all `V` cities have been visited (`count == V`) and a return edge to city `0` exists, updates `min_cost` (initialized to `INF = 100`).
+
+#### Complexity
+- **Time Complexity:** O(V!) in the worst case due to exploring permutations of cities
+- **Space Complexity:** O(V^2) for the cost matrix + O(V) for the `visited` array and recursion stack
+
+#### Sample Run
+```text
+Enter number of cities: 4
+Enter the cost matrix (0 if no direct path or same city):
+0 10 15 20
+10 0 35 25
+15 35 0 30
+20 25 30 0
+
+Minimum Travelling Salesman Tour Cost: 80
+```
+
